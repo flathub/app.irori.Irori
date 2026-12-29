@@ -115,6 +115,6 @@ modules:
     sources:
       - type: git
         url: https://github.com/irori-app/irori.git
-        tag: v1.7.0
-        commit: 80bdc855cb6e111061087c7de3e3049aee11c31f
+        tag: v1.7.1
+        commit: ec9b22c95373936c027120fa1b829cdc3a75c8f3
       - cargo-sources.json
