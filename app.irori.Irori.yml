@@ -103,17 +103,18 @@ modules:
         CARGO_PROFILE_RELEASE_LTO: thin
         CARGO_PROFILE_RELEASE_CODEGEN_UNITS: '16'
     build-commands:
-      - cargo --offline build --release --locked -p irori -p irori-sign-in
-      - install -Dm755 -t /app/bin/ target/release/irori target/release/irori-sign-in
+      - cargo --offline build --release --locked -p irori -p irori-sign-in -p irori-ext-host
+      - install -Dm755 -t /app/bin/ target/release/irori target/release/irori-sign-in target/release/irori-ext-host
+      # Optional Windows helper for Battle.net auto-login inside Wine/Proton;
+      # offline Linux Flatpak builds skip it unless supplied in target/release/.
+      - '[ -f target/release/irori-bnet-gamelogin.exe ] && install -Dm644 target/release/irori-bnet-gamelogin.exe /app/libexec/irori/irori-bnet-gamelogin.exe || true'
       - install -Dm644 -t /app/share/applications/ packaging/app.irori.Irori.desktop
       - install -Dm644 -t /app/share/icons/hicolor/scalable/apps/ packaging/app.irori.Irori.svg
       - install -Dm644 -t /app/share/icons/hicolor/symbolic/apps/ packaging/app.irori.Irori-symbolic.svg
-      - install -Dm644 -t /app/share/metainfo/ ${FLATPAK_ID}.metainfo.xml
+      - install -Dm644 -t /app/share/metainfo/ packaging/linux/${FLATPAK_ID}.metainfo.xml
     sources:
       - type: git
         url: https://github.com/irori-app/irori.git
-        tag: v1.6.8
-        commit: 9d3a3c76d6a224551a78ad5e8f173ed6efcecb01
+        tag: v1.7.0
+        commit: 80bdc855cb6e111061087c7de3e3049aee11c31f
       - cargo-sources.json
-      - type: file
-        path: app.irori.Irori.metainfo.xml
